@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>vapesitozhop110</title>
+
+<style>
+
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+background: #000000;
+color: white;
+font-family: Arial, sans-serif;
+}
+
+.tienda {
+width: 92%;
+max-width: 1000px;
+margin: 30px auto;
+background: #0a0a0a;
+border-radius: 30px;
+padding: 35px;
+border: 1px solid #292929;
+}
+
+.encabezado {
+display: flex;
+align-items: center;
+gap: 25px;
+}
+
+.logo {
+width: 170px;
+height: 170px;
+border-radius: 50%;
+object-fit: cover;
+}
+
+.nombre {
+flex: 1;
+}
+
+.nombre h1 {
+font-size: 48px;
+margin: 0;
+font-weight: 700;
+}
+
+.nombre p {
+font-size: 35px;
+color: #aaaaaa;
+margin: 15px 0 0;
+}
+
+.iconos {
+display: flex;
+gap: 28px;
+color: white;
+}
+
+.iconos svg {
+width: 40px;
+height: 40px;
+stroke: currentColor;
+fill: none;
+stroke-width: 2;
+}
+
+.led {
+height: 5px;
+margin-top: 55px;
+background: #fff0ff;
+border-top: 2px solid #ff62f4;
+border-bottom: 2px solid #ff62f4;
+box-shadow:
+0 0 5px #ff00e6,
+0 0 10px #ff00e6,
+0 0 18px #ff00e6;
+}
+
+.principal {
+text-align: center;
+padding: 75px 10px 55px;
+}
+
+.principal h2 {
+font-size: 48px;
+margin: 0 0 20px;
+}
+
+.principal p {
+font-size: 23px;
+color: #b8a59b;
+margin-bottom: 35px;
+}
+
+.boton {
+display: inline-block;
+background: #ffe16b;
+color: #251a15;
+padding: 18px 35px;
+border-radius: 12px;
+font-size: 21px;
+font-weight: bold;
+text-decoration: none;
+}
+
+#catalogo {
+text-align: center;
+padding: 35px;
+color: white;
+}
+
+@media (max-width: 600px) {
+
+.tienda {
+padding: 18px;
+border-radius: 22px;
+}
+
+.encabezado {
+gap: 12px;
+}
+
+.logo {
+width: 68px;
+height: 68px;
+}
+
+.nombre h1 {
+font-size: 19px;
+}
+
+.nombre p {
+font-size: 15px;
+margin-top: 6px;
+}
+
+.iconos {
+gap: 10px;
+}
+
+.iconos svg {
+width: 23px;
+height: 23px;
+}
+
+.led {
+margin-top: 35px;
+height: 4px;
+}
+
+.principal {
+padding: 65px 5px 45px;
+}
+
+.principal h2 {
+font-size: 32px;
+}
+
+.principal p {
+font-size: 16px;
+line-height: 1.5;
+}
+
+.boton {
+font-size: 16px;
+padding: 15px 25px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="tienda">
+
+<header class="encabezado">
+
+<img src="logo.jpg" class="logo" alt="Logo">
+
+<div class="nombre">
+
+<h1>vapesitozhop110</h1>
+
+<p>Inicio · Catálogo</p>
+
+</div>
+
+<div class="iconos">
+
+<svg viewBox="0 0 24 24">
+<circle cx="10" cy="10" r="7"/>
+<path d="M15 15 L22 22"/>
+</svg>
+
+<svg viewBox="0 0 24 24">
+<path d="M4 8 L3 22 H21 L20 8 Z"/>
+<path d="M8 10 V6 A4 4 0 0 1 16 6 V10"/>
+</svg>
+
+</div>
+
+</header>
+
+<div class="led"></div>
+
+<section class="principal">
+
+<h2>Todo tu estilo,<br>en un solo lugar</h2>
+
+<p>vapes, sudaderas, audífonos, relojes y perfumes</p>
+
+<a href="#catalogo" class="boton">
+Descubre nuestro catálogo
+</a>
+
+</section>
+
+<section id="catalogo">
+
+<h2>Catálogo</h2>
+
+</section>
+
+</div>
+
+</body>
+</html>
