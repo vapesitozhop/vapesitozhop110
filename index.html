@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -9,171 +10,173 @@
 <style>
 
 * {
-box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-margin: 0;
-background: #000000;
-color: white;
-font-family: Arial, sans-serif;
+    background: #050505;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
 }
 
-.tienda {
-width: 92%;
-max-width: 1000px;
-margin: 30px auto;
-background: #0a0a0a;
-border-radius: 30px;
-padding: 35px;
-border: 1px solid #292929;
+/* ENCABEZADO */
+
+header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 4.5%;
+    background: #050505;
+    border-bottom: 4px solid #ff72d1;
+    box-shadow:
+        0 3px 8px #ff3fba,
+        0 5px 20px rgba(255, 40, 175, 0.75);
 }
 
-.encabezado {
-display: flex;
-align-items: center;
-gap: 25px;
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 22px;
 }
+
+/* LOGO SIN LED */
 
 .logo {
-width: 170px;
-height: 170px;
-border-radius: 50%;
-object-fit: cover;
+    width: 16vw;
+    height: 16vw;
+    max-width: 105px;
+    max-height: 105px;
+    min-width: 60px;
+    min-height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: none;
+    box-shadow: none;
+    flex-shrink: 0;
 }
 
 .nombre {
-flex: 1;
+    font-size: clamp(20px, 4.5vw, 34px);
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: -0.8px;
 }
 
-.nombre h1 {
-font-size: 48px;
-margin: 0;
-font-weight: 700;
-}
-
-.nombre p {
-font-size: 35px;
-color: #aaaaaa;
-margin: 15px 0 0;
-}
-
-.iconos {
-display: flex;
-gap: 28px;
-color: white;
-}
-
-.iconos svg {
-width: 40px;
-height: 40px;
-stroke: currentColor;
-fill: none;
-stroke-width: 2;
-}
-
-.led {
-height: 5px;
-margin-top: 55px;
-background: #fff0ff;
-border-top: 2px solid #ff62f4;
-border-bottom: 2px solid #ff62f4;
-box-shadow:
-0 0 5px #ff00e6,
-0 0 10px #ff00e6,
-0 0 18px #ff00e6;
-}
-
-.principal {
-text-align: center;
-padding: 75px 10px 55px;
-}
-
-.principal h2 {
-font-size: 48px;
-margin: 0 0 20px;
-}
-
-.principal p {
-font-size: 23px;
-color: #b8a59b;
-margin-bottom: 35px;
-}
-
-.boton {
-display: inline-block;
-background: #ffe16b;
-color: #251a15;
-padding: 18px 35px;
-border-radius: 12px;
-font-size: 21px;
-font-weight: bold;
-text-decoration: none;
-}
-
-#catalogo {
-text-align: center;
-padding: 35px;
-color: white;
-}
-
-@media (max-width: 600px) {
-
-.tienda {
-padding: 18px;
-border-radius: 22px;
-}
-
-.encabezado {
-gap: 12px;
-}
-
-.logo {
-width: 68px;
-height: 68px;
-}
-
-.nombre h1 {
-font-size: 19px;
-}
-
-.nombre p {
-font-size: 15px;
-margin-top: 6px;
+.menu {
+    margin-top: 9px;
+    color: #cccccc;
+    font-size: clamp(15px, 3.4vw, 25px);
+    white-space: nowrap;
 }
 
 .iconos {
-gap: 10px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-left: 14px;
 }
 
 .iconos svg {
-width: 23px;
-height: 23px;
+    width: clamp(24px, 5vw, 36px);
+    height: clamp(24px, 5vw, 36px);
+    stroke: white;
+    stroke-width: 1.8;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-.led {
-margin-top: 35px;
-height: 4px;
+/* PORTADA PRINCIPAL */
+
+.portada {
+    position: relative;
+    width: 92%;
+    margin: 42px auto 0;
+    overflow: hidden;
+    border: 4px solid #ff79d4;
+    border-radius: 38px;
+    background: #090909;
+    box-shadow:
+        0 0 8px #ff78d0,
+        0 0 18px #ff43b8,
+        0 0 35px rgba(255, 35, 170, 0.55),
+        inset 0 0 10px #ff66c9;
 }
 
-.principal {
-padding: 65px 5px 45px;
+/* IMAGEN ORIGINAL RECORTADA */
+
+.portada img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 33px;
 }
 
-.principal h2 {
-font-size: 32px;
+/* TÍTULO INFERIOR */
+
+.titulo-productos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: 97%;
+    margin: 75px auto 0;
+    padding-bottom: 45px;
 }
 
-.principal p {
-font-size: 16px;
-line-height: 1.5;
+.titulo-productos h2 {
+    color: #ffffff;
+    font-size: clamp(25px, 5.2vw, 42px);
+    font-weight: 750;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: -0.5px;
 }
 
-.boton {
-font-size: 16px;
-padding: 15px 25px;
+/* LÍNEAS LED LATERALES */
+
+.titulo-productos::before,
+.titulo-productos::after {
+    content: "";
+    height: 4px;
+    flex: 1;
+    background: #ff80d5;
+    border-radius: 20px;
+    box-shadow:
+        0 0 5px #ff8edb,
+        0 0 12px #ff42b9,
+        0 0 23px #ff35ac;
 }
 
+/* AJUSTE PARA PANTALLAS GRANDES */
+
+main {
+    max-width: 650px;
+    margin: auto;
+}
+
+@media (max-width: 370px) {
+
+    .marca {
+        gap: 12px;
+    }
+
+    .iconos {
+        gap: 12px;
+    }
+
+    .portada {
+        margin-top: 35px;
+        border-radius: 30px;
+    }
+
+    .titulo-productos {
+        gap: 15px;
+    }
 }
 
 </style>
@@ -181,57 +184,71 @@ padding: 15px 25px;
 
 <body>
 
-<div class="tienda">
+<header>
 
-<header class="encabezado">
+    <div class="marca">
 
-<img src="logo.png" class="logo" alt="Logo">
+        <img
+            src="logo.png"
+            alt="Logo"
+            class="logo"
+        >
 
-<div class="nombre">
+        <div>
+            <h1 class="nombre">
+                vapesitozhop110
+            </h1>
 
-<h1>vapesitozhop110</h1>
+            <p class="menu">
+                Inicio · Catálogo
+            </p>
+        </div>
 
-<p>Inicio · Catálogo</p>
+    </div>
 
-</div>
+    <div class="iconos">
 
-<div class="iconos">
+        <!-- BUSCADOR -->
 
-<svg viewBox="0 0 24 24">
-<circle cx="10" cy="10" r="7"/>
-<path d="M15 15 L22 22"/>
-</svg>
+        <svg viewBox="0 0 24 24">
+            <circle cx="10" cy="10" r="7.5"/>
+            <path d="M15.5 15.5 L22 22"/>
+        </svg>
 
-<svg viewBox="0 0 24 24">
-<path d="M4 8 L3 22 H21 L20 8 Z"/>
-<path d="M8 10 V6 A4 4 0 0 1 16 6 V10"/>
-</svg>
+        <!-- BOLSA -->
 
-</div>
+        <svg viewBox="0 0 24 24">
+            <path d="M5 7 H19 L21 21 H3 Z"/>
+            <path d="M8 9 V5 A4 4 0 0 1 16 5 V9"/>
+        </svg>
+
+    </div>
 
 </header>
 
-<div class="led"></div>
+<main>
 
-<section class="principal">
+    <!-- PORTADA SIN BOTÓN -->
 
-<h2>Todo tu estilo,<br>en un solo lugar</h2>
+    <section class="portada">
 
-<p>vapes, sudaderas, audífonos, relojes y perfumes</p>
+        <img
+            src="portada.webp"
+            alt="Todo tu estilo, en un solo lugar"
+        >
 
-<a href="#catalogo" class="boton">
-Descubre nuestro catálogo
-</a>
+    </section>
 
-</section>
+    <!-- TÍTULO INFERIOR -->
 
-<section id="catalogo">
+    <section class="titulo-productos">
 
-<h2>Catálogo</h2>
+        <h2>Nuestros productos</h2>
 
-</section>
+    </section>
 
-</div>
+</main>
 
 </body>
 </html>
+
