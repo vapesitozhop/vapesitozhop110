@@ -1,13 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>vapesitozhop110</title>
 
 <style>
+
+/* AJUSTES GENERALES */
 
 * {
     margin: 0;
@@ -17,7 +20,7 @@
 
 body {
     background: #050505;
-    color: #ffffff;
+    color: white;
     font-family: Arial, Helvetica, sans-serif;
     overflow-x: hidden;
 }
@@ -32,6 +35,7 @@ header {
     padding: 24px 4.5%;
     background: #050505;
     border-bottom: 4px solid #ff72d1;
+
     box-shadow:
         0 3px 8px #ff3fba,
         0 5px 20px rgba(255, 40, 175, 0.75);
@@ -40,10 +44,10 @@ header {
 .marca {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 20px;
 }
 
-/* LOGO SIN LED */
+/* LOGO ORIGINAL SIN LED */
 
 .logo {
     width: 16vw;
@@ -77,7 +81,7 @@ header {
     display: flex;
     align-items: center;
     gap: 18px;
-    margin-left: 14px;
+    margin-left: 12px;
 }
 
 .iconos svg {
@@ -88,26 +92,33 @@ header {
     fill: none;
     stroke-linecap: round;
     stroke-linejoin: round;
+    flex-shrink: 0;
 }
 
-/* PORTADA PRINCIPAL */
+/* CONTENIDO PRINCIPAL */
+
+main {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* PORTADA DEL CONEJO */
 
 .portada {
-    position: relative;
     width: 92%;
     margin: 42px auto 0;
     overflow: hidden;
     border: 4px solid #ff79d4;
     border-radius: 38px;
     background: #090909;
+
     box-shadow:
         0 0 8px #ff78d0,
         0 0 18px #ff43b8,
         0 0 35px rgba(255, 35, 170, 0.55),
         inset 0 0 10px #ff66c9;
 }
-
-/* IMAGEN ORIGINAL RECORTADA */
 
 .portada img {
     display: block;
@@ -116,7 +127,7 @@ header {
     border-radius: 33px;
 }
 
-/* TÍTULO INFERIOR */
+/* TÍTULO NUESTROS PRODUCTOS */
 
 .titulo-productos {
     display: flex;
@@ -124,12 +135,11 @@ header {
     justify-content: center;
     gap: 25px;
     width: 97%;
-    margin: 75px auto 0;
-    padding-bottom: 45px;
+    margin: 75px auto 30px;
 }
 
 .titulo-productos h2 {
-    color: #ffffff;
+    color: white;
     font-size: clamp(25px, 5.2vw, 42px);
     font-weight: 750;
     text-align: center;
@@ -137,7 +147,7 @@ header {
     letter-spacing: -0.5px;
 }
 
-/* LÍNEAS LED LATERALES */
+/* LÍNEAS LED DEL TÍTULO */
 
 .titulo-productos::before,
 .titulo-productos::after {
@@ -146,18 +156,89 @@ header {
     flex: 1;
     background: #ff80d5;
     border-radius: 20px;
+
     box-shadow:
         0 0 5px #ff8edb,
         0 0 12px #ff42b9,
         0 0 23px #ff35ac;
 }
 
-/* AJUSTE PARA PANTALLAS GRANDES */
+/* CATÁLOGO DE DOS COLUMNAS */
 
-main {
-    max-width: 650px;
-    margin: auto;
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+    width: 92%;
+    margin: 0 auto 50px;
 }
+
+/* TARJETA DE PRODUCTO */
+
+.producto {
+    min-width: 0;
+}
+
+/* FONDO BLANCO PROPORCIÓN 3:4 */
+
+.foto-producto {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #ffffff;
+    border-radius: 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+/* IMAGEN PERFECTAMENTE CENTRADA */
+
+.foto-producto img {
+    width: 72%;
+    height: 72%;
+    object-fit: contain;
+    display: block;
+}
+
+/* NOMBRE DEL PRODUCTO */
+
+.producto h3 {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 12px;
+    text-align: left;
+}
+
+/* PRECIO */
+
+.precio {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: bold;
+    margin-top: 7px;
+    text-align: left;
+}
+
+/* BOTÓN AMARILLO EXTERIOR */
+
+.agregar {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px 5px;
+    border: none;
+    border-radius: 12px;
+    background: #ffdc69;
+    color: #000000;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* ADAPTACIÓN PARA CELULARES PEQUEÑOS */
 
 @media (max-width: 370px) {
 
@@ -177,12 +258,19 @@ main {
     .titulo-productos {
         gap: 15px;
     }
+
+    .catalogo {
+        gap: 25px 12px;
+    }
 }
 
 </style>
+
 </head>
 
 <body>
+
+<!-- ENCABEZADO -->
 
 <header>
 
@@ -195,6 +283,7 @@ main {
         >
 
         <div>
+
             <h1 class="nombre">
                 vapesitozhop110
             </h1>
@@ -202,6 +291,7 @@ main {
             <p class="menu">
                 Inicio · Catálogo
             </p>
+
         </div>
 
     </div>
@@ -228,7 +318,7 @@ main {
 
 <main>
 
-    <!-- PORTADA SIN BOTÓN -->
+    <!-- PORTADA ORIGINAL SIN BOTÓN -->
 
     <section class="portada">
 
@@ -239,7 +329,8 @@ main {
 
     </section>
 
-    <!-- TÍTULO INFERIOR -->
+
+    <!-- TÍTULO DE PRODUCTOS -->
 
     <section class="titulo-productos">
 
@@ -247,8 +338,62 @@ main {
 
     </section>
 
+
+    <!-- CATÁLOGO -->
+
+    <section class="catalogo">
+
+        <!-- PRODUCTO 1 -->
+
+        <article class="producto">
+
+            <div class="foto-producto">
+
+                <img
+                    src="producto1.png"
+                    alt="Producto 1"
+                >
+
+            </div>
+
+            <h3>Nombre del producto</h3>
+
+            <p class="precio">$000</p>
+
+            <button class="agregar">
+                Agregar al carrito
+            </button>
+
+        </article>
+
+
+        <!-- PRODUCTO 2 -->
+
+        <article class="producto">
+
+            <div class="foto-producto">
+
+                <img
+                    src="producto2.png"
+                    alt="Producto 2"
+                >
+
+            </div>
+
+            <h3>Nombre del producto</h3>
+
+            <p class="precio">$000</p>
+
+            <button class="agregar">
+                Agregar al carrito
+            </button>
+
+        </article>
+
+    </section>
+
 </main>
 
 </body>
-</html>
 
+</html>
