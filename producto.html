@@ -365,5 +365,23 @@ function agregarCarrito(){
 
 </script>
 
+<script>
+document.querySelectorAll(".modelos .opcion")
+.forEach(function(boton){
+
+  boton.addEventListener("click", function(){
+
+    document.querySelectorAll(".modelos .opcion")
+    .forEach(function(opcion){
+      opcion.classList.remove("activo");
+    });
+
+    this.classList.add("activo");
+
+  });
+
+});
+</script>
+    
 </body>
 </html>
