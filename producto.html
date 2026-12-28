@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Detalle del producto</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+background:#000;
+color:#fff;
+font-family:Arial, sans-serif;
+}
+
+.detalle{
+width:100%;
+max-width:500px;
+margin:auto;
+padding:20px;
+}
+
+.volver{
+color:white;
+text-decoration:none;
+font-size:26px;
+}
+
+.imagen-producto{
+width:100%;
+aspect-ratio:1/1;
+background:#fff;
+border-radius:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-top:25px;
+}
+
+.imagen-producto img{
+width:75%;
+height:75%;
+object-fit:contain;
+}
+
+.nombre{
+font-size:32px;
+font-weight:500;
+line-height:1.15;
+margin-top:25px;
+}
+
+.precio{
+font-size:30px;
+font-weight:700;
+margin-top:18px;
+}
+
+.acciones{
+display:flex;
+gap:10px;
+margin-top:35px;
+}
+
+.cantidad{
+width:115px;
+height:52px;
+border:1px solid #414141;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:space-around;
+}
+
+.cantidad button{
+background:none;
+border:none;
+color:white;
+font-size:25px;
+cursor:pointer;
+}
+
+.agregar{
+flex:1;
+background:#ffdc69;
+color:#000;
+border:none;
+border-radius:14px;
+font-size:16px;
+font-weight:500;
+cursor:pointer;
+}
+
+.descripcion{
+margin-top:35px;
+font-size:19px;
+}
+
+.descripcion p{
+color:#bcbcbc;
+margin-top:12px;
+line-height:1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="detalle">
+
+<a href="index.html" class="volver">←</a>
+
+<div class="imagen-producto">
+<img src="producto1.png" alt="Producto">
+</div>
+
+<h1 class="nombre">
+Nombre del producto
+</h1>
+
+<p class="precio">$000.00</p>
+
+<div class="acciones">
+
+<div class="cantidad">
+
+<button onclick="cambiarCantidad(-1)">−</button>
+
+<span id="cantidad">1</span>
+
+<button onclick="cambiarCantidad(1)">+</button>
+
+</div>
+
+<button class="agregar" onclick="agregar()">
+Agregar al carrito
+</button>
+
+</div>
+
+<div class="descripcion">
+
+<h3>Descripción</h3>
+
+<p>
+Aquí podrás colocar toda la información,
+características y detalles del artículo.
+</p>
+
+</div>
+
+</main>
+
+<script>
+
+let cantidad = 1;
+
+function cambiarCantidad(valor){
+
+cantidad += valor;
+
+if(cantidad < 1){
+cantidad = 1;
+}
+
+document.getElementById("cantidad").innerText = cantidad;
+
+}
+
+function agregar(){
+
+alert("Cantidad seleccionada: " + cantidad);
+
+}
+
+</script>
+
+</body>
+</html>
