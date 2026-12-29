@@ -284,6 +284,45 @@ main {
     border-radius: 15px;
     overflow: hidden;
 }
+
+ /* BOLSA DEL CARRITO */
+
+.bolsa{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  text-decoration:none;
+}
+
+.bolsa svg{
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:white;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+#contador-carrito{
+  position:absolute;
+  top:-8px;
+  right:-10px;
+  background:#ff56b7;
+  color:white;
+  border-radius:50%;
+  min-width:18px;
+  height:18px;
+  padding:0 3px;
+  font-size:11px;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}   
+    
 </style>
 
 </head>
@@ -327,13 +366,22 @@ main {
 
         <!-- BOLSA -->
 
-        <svg viewBox="0 0 24 24">
-            <path d="M5 7 H19 L21 21 H3 Z"/>
-            <path d="M8 9 V5 A4 4 0 0 1 16 5 V9"/>
-        </svg>
+<a href="carrito.html" class="bolsa">
 
-    </div>
+  <svg viewBox="0 0 24 24">
 
+    <path d="M5 7 H19 L21 21 H3 Z"/>
+
+    <path d="M8 9 V5 A4 4 0 0 1 16 5 V9"/>
+
+  </svg>
+
+  <span id="contador-carrito">0</span>
+
+</a>
+
+    </div>       
+        
 </header>
 
 <main>
@@ -528,6 +576,30 @@ main {
 
 </main>
 
+<script>
+
+function actualizarContador(){
+
+  let carrito = JSON.parse(
+    localStorage.getItem("carrito")
+  ) || [];
+
+  let total = carrito.reduce(
+    (suma, producto) =>
+      suma + Number(producto.cantidad),
+    0
+  );
+
+  document.getElementById(
+    "contador-carrito"
+  ).textContent = total;
+
+}
+
+actualizarContador();
+
+</script>
+    
 </body>
 
 </html>
