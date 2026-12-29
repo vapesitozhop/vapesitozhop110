@@ -303,8 +303,11 @@ header{
 
         </div>
 
-        <button class="agregar" onclick="agregarCarrito()">
-            Agregar al carrito
+        <button class="carrito"
+onclick="agregarAlCarrito()">
+
+  Agregar al carrito
+
         </button>
 
     </div>
@@ -381,6 +384,60 @@ document.querySelectorAll(".modelos .opcion")
   });
 
 });
+</script>
+
+<script>
+
+function agregarAlCarrito(){
+
+  let nombre = document.querySelector(".nombre").innerText;
+
+  let precio = document.querySelector(".precio").innerText;
+
+  let cantidad = parseInt(
+    document.getElementById("numero").innerText
+  ) || 1;
+
+  let seleccion = document.querySelector(".opcion.activo");
+
+  let modelo = seleccion
+    ? seleccion.innerText.trim()
+    : "";
+
+  let carrito = JSON.parse(
+    localStorage.getItem("carrito")
+  ) || [];
+
+  let existente = carrito.find(
+    producto =>
+      producto.nombre === nombre &&
+      producto.modelo === modelo
+  );
+
+  if(existente){
+
+    existente.cantidad += cantidad;
+
+  }else{
+
+    carrito.push({
+      nombre: nombre,
+      precio: precio,
+      cantidad: cantidad,
+      modelo: modelo
+    });
+
+  }
+
+  localStorage.setItem(
+    "carrito",
+    JSON.stringify(carrito)
+  );
+
+  alert("Producto agregado al carrito");
+
+}
+
 </script>
     
 </body>
