@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0">
+
+<title>Mi carrito</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:20px;
+  border-bottom:2px solid #ff56b7;
+  box-shadow:0 3px 12px #ff56b7;
+}
+
+.volver{
+  color:white;
+  text-decoration:none;
+  font-size:35px;
+}
+
+h2{
+  margin:0;
+  font-size:24px;
+}
+
+main{
+  padding:20px;
+}
+
+.producto-carrito{
+  border:1px solid #444;
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:15px;
+}
+
+.nombre-carrito{
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+.precio-carrito{
+  font-size:23px;
+  font-weight:bold;
+}
+
+.modelo-carrito{
+  color:#aaa;
+  margin-bottom:10px;
+}
+
+.controles{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-top:15px;
+}
+
+.controles button{
+  background:transparent;
+  color:white;
+  border:1px solid #555;
+  border-radius:10px;
+  padding:8px 14px;
+  font-size:20px;
+}
+
+.eliminar{
+  color:#ff56b7 !important;
+  font-size:14px !important;
+  margin-left:auto;
+}
+
+.linea{
+  height:3px;
+  background:#ff56b7;
+  box-shadow:0 0 10px #ff56b7;
+  border-radius:10px;
+  margin:25px 0;
+}
+
+.total{
+  display:flex;
+  justify-content:space-between;
+  font-size:26px;
+  font-weight:bold;
+}
+
+.vaciar{
+  width:100%;
+  background:#ffdc69;
+  color:black;
+  border:none;
+  border-radius:18px;
+  padding:18px;
+  font-size:18px;
+  font-weight:bold;
+  margin-top:25px;
+}
+
+.vacio{
+  color:#aaa;
+  text-align:center;
+  margin-top:70px;
+  font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <a href="index.html"
+  class="volver">❮</a>
+
+  <h2>Mi carrito</h2>
+
+</header>
+
+<main>
+
+  <div id="lista"></div>
+
+  <div class="linea"></div>
+
+  <div class="total">
+
+    <span>Total</span>
+
+    <span id="total">$0</span>
+
+  </div>
+
+  <button class="vaciar"
+  onclick="vaciarCarrito()">
+
+    Vaciar carrito
+
+  </button>
+
+</main>
+
+<script>
+
+function obtenerCarrito(){
+
+  return JSON.parse(
+    localStorage.getItem("carrito")
+  ) || [];
+
+}
+
+function guardarCarrito(carrito){
+
+  localStorage.setItem(
+    "carrito",
+    JSON.stringify(carrito)
+  );
+
+}
+
+function mostrarCarrito(){
+
+  let carrito = obtenerCarrito();
+
+  let lista = document.getElementById("lista");
+
+  lista.innerHTML = "";
+
+  let total = 0;
+
+  if(carrito.length === 0){
+
+    lista.innerHTML =
+    '<p class="vacio">Tu carrito está vacío</p>';
+
+  }
+
+  carrito.forEach(function(producto,index){
+
+    let precio = Number(
+      producto.precio.replace(/[^\d.]/g,"")
+    );
+
+    total += precio * producto.cantidad;
+
+    let tarjeta = document.createElement("div");
+
+    tarjeta.className = "producto-carrito";
+
+    let nombre = document.createElement("div");
+
+    nombre.className = "nombre-carrito";
+
+    nombre.textContent = producto.nombre;
+
+    tarjeta.appendChild(nombre);
+
+    if(producto.modelo){
+
+      let modelo = document.createElement("div");
+
+      modelo.className = "modelo-carrito";
+
+      modelo.textContent = producto.modelo;
+
+      tarjeta.appendChild(modelo);
+
+    }
+
+    let precioTexto = document.createElement("div");
+
+    precioTexto.className = "precio-carrito";
+
+    precioTexto.textContent = producto.precio;
+
+    tarjeta.appendChild(precioTexto);
+
+    let controles = document.createElement("div");
+
+    controles.className = "controles";
+
+    let menos = document.createElement("button");
+
+    menos.textContent = "−";
+
+    menos.onclick = function(){
+      cambiarCantidad(index,-1);
+    };
+
+    let cantidad = document.createElement("span");
+
+    cantidad.textContent = producto.cantidad;
+
+    let mas = document.createElement("button");
+
+    mas.textContent = "+";
+
+    mas.onclick = function(){
+      cambiarCantidad(index,1);
+    };
+
+    let eliminar = document.createElement("button");
+
+    eliminar.className = "eliminar";
+
+    eliminar.textContent = "Eliminar";
+
+    eliminar.onclick = function(){
+      eliminarProducto(index);
+    };
+
+    controles.append(
+      menos,cantidad,mas,eliminar
+    );
+
+    tarjeta.appendChild(controles);
+
+    lista.appendChild(tarjeta);
+
+  });
+
+  document.getElementById("total").textContent =
+    "$" + total.toLocaleString("es-MX");
+
+}
+
+function cambiarCantidad(index,cambio){
+
+  let carrito = obtenerCarrito();
+
+  carrito[index].cantidad += cambio;
+
+  if(carrito[index].cantidad <= 0){
+
+    carrito.splice(index,1);
+
+  }
+
+  guardarCarrito(carrito);
+
+  mostrarCarrito();
+
+}
+
+function eliminarProducto(index){
+
+  let carrito = obtenerCarrito();
+
+  carrito.splice(index,1);
+
+  guardarCarrito(carrito);
+
+  mostrarCarrito();
+
+}
+
+function vaciarCarrito(){
+
+  if(confirm("¿Vaciar todo el carrito?")){
+
+    localStorage.removeItem("carrito");
+
+    mostrarCarrito();
+
+  }
+
+}
+
+mostrarCarrito();
+
+</script>
+
+</body>
+
+</html>
