@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Información del producto</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    background:#000;
+    color:white;
+    font-family:Arial, sans-serif;
+}
+
+header{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:18px 16px;
+    border-bottom:2px solid #ff56b7;
+    box-shadow:0 3px 12px #ff56b7;
+}
+
+.volver{
+    color:white;
+    text-decoration:none;
+    font-size:32px;
+}
+
+.logo{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.identidad h2{
+    font-size:20px;
+}
+
+.identidad p{
+    color:#aaa;
+    font-size:14px;
+    margin-top:4px;
+}
+
+main{
+    max-width:500px;
+    margin:auto;
+    padding:25px 22px;
+}
+
+.foto-producto{
+    width:100%;
+    aspect-ratio:3 / 2.7;
+    background:white;
+    border-radius:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+
+.foto-producto img{
+    width:85%;
+    height:85%;
+    object-fit:contain;
+}
+
+.nombre{
+    font-size:28px;
+    font-weight:400;
+    line-height:1.25;
+    margin-top:22px;
+}
+
+.precio{
+    font-size:43px;
+    font-weight:700;
+    margin-top:16px;
+}
+
+.linea{
+    width:100%;
+    height:3px;
+    background:#ff56b7;
+    border-radius:10px;
+    box-shadow:0 0 10px #ff56b7;
+    margin:22px 0;
+}
+
+.acciones{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.cantidad{
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    width:38%;
+    height:52px;
+    border:0.5px solid #454545;
+    border-radius:15px;
+    background:black;
+}
+
+.cantidad button{
+    background:none;
+    border:none;
+    color:white;
+    font-size:24px;
+    padding:5px 10px;
+    cursor:pointer;
+}
+
+#numero{
+    font-size:19px;
+}
+
+.agregar{
+    flex:1;
+    min-height:52px;
+    background:#ffdc69;
+    color:#000;
+    border:none;
+    border-radius:15px;
+    font-size:16px;
+    font-weight:600;
+    padding:10px;
+    cursor:pointer;
+}
+
+.descripcion{
+    margin-top:30px;
+}
+
+.descripcion h3{
+    font-size:21px;
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+.descripcion p{
+    color:#bdbdbd;
+    font-size:16px;
+    font-weight:400;
+    line-height:1.6;
+}
+
+#mensaje{
+    color:#ffdc69;
+    font-size:14px;
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <a href="index.html" class="volver">‹</a>
+
+    <img src="logo.png" class="logo" alt="Logo">
+
+    <div class="identidad">
+        <h2>vapesitozhop110</h2>
+        <p>Catálogo</p>
+    </div>
+
+</header>
+
+<main>
+
+    <div class="foto-producto">
+
+        <img src="producto5.png" alt="Producto">
+
+    </div>
+
+    <h1 class="nombre">
+        Jean Paul Gaultier Le Beau Le Parfum
+        
+    </h1>
+
+    <p class="precio">$000</p>
+
+    <div class="linea"></div>
+
+    <div class="acciones">
+
+        <div class="cantidad">
+
+            <button onclick="restar()">−</button>
+
+            <span id="numero">1</span>
+
+            <button onclick="sumar()">+</button>
+
+        </div>
+
+        <button class="agregar" onclick="agregarCarrito()">
+            Agregar al carrito
+        </button>
+
+    </div>
+
+    <p id="mensaje"></p>
+
+    <div class="descripcion">
+
+        <h3>Descripción</h3>
+
+        <p>
+            Características principales:
+- Fragancia masculina con notas de coco, piña y madera.
+- Aroma tropical, dulce, amaderado y sensual.
+- Presentación en frasco de diseño exclusivo.
+- Incluye estuche metálico en tono verde.
+- Ideal para quienes buscan un aroma intenso y elegante.
+        </p>
+
+    </div>
+
+</main>
+
+<script>
+
+let cantidad = 1;
+
+function actualizar(){
+    document.getElementById("numero").textContent = cantidad;
+}
+
+function sumar(){
+    cantidad++;
+    actualizar();
+}
+
+function restar(){
+    if(cantidad > 1){
+        cantidad--;
+        actualizar();
+    }
+}
+
+function agregarCarrito(){
+
+    let total = Number(
+        localStorage.getItem("cantidadDemo") || 0
+    );
+
+    localStorage.setItem(
+        "cantidadDemo",
+        total + cantidad
+    );
+
+    document.getElementById("mensaje").textContent =
+        "Artículo agregado";
+
+}
+
+</script>
+
+</body>
+</html>
